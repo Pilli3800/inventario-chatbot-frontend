@@ -157,7 +157,7 @@ const onReset = () => {
   onSearch()
 }
 
-/* Items (autocomplete) */
+/* Ítems (autocomplete) */
 const items = ref([])
 const loadingItems = ref(false)
 

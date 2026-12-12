@@ -23,13 +23,13 @@ const loadingInventario = ref(false)
 const saving = ref(false)
 
 const columns = [
-  { title: 'Codigo Item', dataIndex: 'codigoItem', width: 130 },
+  { title: 'Código Ítem', dataIndex: 'codigoItem', width: 130 },
   { title: 'Nombre', dataIndex: 'nombreItem', width: 220 },
   { title: 'Tipo', dataIndex: 'tipoItem', width: 120 },
   { title: 'Stock Sistema', dataIndex: 'stockSistema', width: 120, align: 'right' },
-  { title: 'Cantidad Fisica', dataIndex: 'cantidadFisica', width: 150 },
+  { title: 'Cantidad Física', dataIndex: 'cantidadFisica', width: 150 },
   { title: 'Diferencia', dataIndex: 'diferencia', width: 110, align: 'right' },
-  { title: 'Observacion', dataIndex: 'observacion', width: 240 }
+  { title: 'Observación', dataIndex: 'observacion', width: 240 }
 ]
 
 const getErrorMessage = (err, fallback) => {
@@ -121,7 +121,7 @@ const onTipoChange = () => {
 
 const cargarInventario = async () => {
   if (!canLoadInventario.value) {
-    message.warning('Seleccione tipo de inventario y ubicacion')
+    message.warning('Seleccione tipo de inventario y ubicación')
     return
   }
 
@@ -166,7 +166,7 @@ const buildPayload = () => ({
 
 const submit = async () => {
   if (!canSubmit.value) {
-    message.error('Ingrese al menos una cantidad fisica valida')
+    message.error('Ingrese al menos una cantidad física válida')
     return
   }
 
@@ -185,14 +185,14 @@ const submit = async () => {
 
 const confirmSubmit = () => {
   if (!canSubmit.value) {
-    message.error('Ingrese al menos una cantidad fisica valida')
+    message.error('Ingrese al menos una cantidad física válida')
     return
   }
 
   Modal.confirm({
     title: 'Generar reporte de discrepancia',
     icon: h(ExclamationCircleOutlined),
-    content: 'Se generara un reporte solo con los items que tienen cantidad fisica ingresada. No se actualizara el stock.',
+    content: 'Se generará un reporte solo con los ítems que tienen cantidad física ingresada. No se actualizará el stock.',
     okText: 'Generar',
     okType: 'primary',
     cancelText: 'Cancelar',
@@ -205,7 +205,7 @@ loadUbicaciones()
 
 <template>
   <div>
-    <h2>Conteo Fisico de Inventario</h2>
+    <h2>Conteo Físico de Inventario</h2>
 
     <a-card size="small" style="margin-bottom: 16px">
       <a-form layout="vertical">
@@ -220,8 +220,8 @@ loadUbicaciones()
           </a-col>
 
           <a-col :md="8">
-            <a-form-item label="Ubicacion" required>
-              <a-select v-model:value="form.codigoUbicacion" show-search allow-clear placeholder="Seleccione ubicacion"
+            <a-form-item label="Ubicación" required>
+              <a-select v-model:value="form.codigoUbicacion" show-search allow-clear placeholder="Seleccione ubicación"
                 :loading="loadingUbicaciones" :dropdown-style="{ maxHeight: '280px', overflow: 'auto' }">
                 <template v-if="form.tipoInventario === 'SEDE'">
                   <a-select-option v-for="sede in sedes" :key="sede.codigo" :value="sede.codigo">
@@ -261,18 +261,18 @@ loadUbicaciones()
     </a-card>
 
     <a-alert type="info" show-icon
-      message="Solo se enviaran los items con cantidad fisica ingresada. El reporte no actualiza stock."
+      message="Solo se enviarán los ítems con cantidad física ingresada. El reporte no actualiza stock."
       style="margin-bottom: 16px;" />
 
     <a-row :gutter="[16, 16]" style="margin-bottom: 16px;">
       <a-col :xs="24" :sm="8">
         <a-card size="small">
-          <a-statistic title="Items cargados" :value="inventario.length" />
+          <a-statistic title="Ítems cargados" :value="inventario.length" />
         </a-card>
       </a-col>
       <a-col :xs="24" :sm="8">
         <a-card size="small">
-          <a-statistic title="Items contados" :value="detallesContados.length" />
+          <a-statistic title="Ítems contados" :value="detallesContados.length" />
         </a-card>
       </a-col>
       <a-col :xs="24" :sm="8">
@@ -282,7 +282,7 @@ loadUbicaciones()
       </a-col>
     </a-row>
 
-    <a-empty v-if="!inventario.length && !loadingInventario" description="Seleccione una ubicacion y cargue inventario"
+    <a-empty v-if="!inventario.length && !loadingInventario" description="Seleccione una ubicación y cargue inventario"
       style="margin-top: 48px" />
 
     <a-table

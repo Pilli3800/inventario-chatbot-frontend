@@ -45,7 +45,7 @@ const TIPO_CONFIG = {
   COMPRA: {
     alert: {
       message: 'Flujo: Proveedor -> Sede',
-      description: 'Registra una compra con proveedor y numero de factura hacia la sede destino.',
+      description: 'Registra una compra con proveedor y número de factura hacia la sede destino.',
       type: 'success'
     },
     visibleFields: [

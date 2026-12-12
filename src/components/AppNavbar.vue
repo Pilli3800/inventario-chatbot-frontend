@@ -18,12 +18,12 @@ const userName = computed(() => authStore.ident || 'Usuario')
 
 const roleConfig = {
   ROLE_ADMINISTRACION: {
-    label: 'Administracion',
+    label: 'Administración',
     color: 'blue',
     icon: SettingOutlined
   },
   ROLE_LOGISTICA: {
-    label: 'Logistica',
+    label: 'Logística',
     color: 'green',
     icon: DeploymentUnitOutlined
   },

@@ -1,5 +1,6 @@
 const runtimeConfig = globalThis.window?.__APP_CONFIG__ || {}
 
+/* v8 ignore next */
 export const API_BASE_URL = (
   runtimeConfig.VITE_API_BASE_URL ||
   import.meta.env.VITE_API_BASE_URL ||

@@ -54,7 +54,7 @@ const payloadDetalles = computed(() =>
 
 const validationError = computed(() => {
   for (const detalle of payloadDetalles.value) {
-    if (!detalle.codigoItem) return 'Hay un item sin codigo'
+    if (!detalle.codigoItem) return 'Hay un ítem sin código'
     if (!detalle.cantidad || detalle.cantidad <= 0) return 'Ingrese cantidades mayores a 0'
     if (detalle.cantidad > detalle.cantidadSolicitud) {
       return `La cantidad a devolver supera la cantidad solicitada para el item: ${detalle.codigoItem}`
@@ -136,7 +136,7 @@ const confirmSubmit = () => {
   Modal.confirm({
     title: 'Devolver solicitud',
     icon: h(ExclamationCircleOutlined),
-    content: 'Se registrara la devolucion de las cantidades indicadas.',
+    content: 'Se registrará la devolución de las cantidades indicadas.',
     okText: 'Devolver',
     okType: 'primary',
     cancelText: 'Cancelar',

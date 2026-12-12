@@ -24,7 +24,7 @@ const columns = computed(() => [
   },
   { title: 'RUC', dataIndex: 'ruc', width: 130 },
   { title: 'Nombre', dataIndex: 'nombre', width: 180 },
-  { title: 'Telefono', dataIndex: 'telefono', width: 170 },
+  { title: 'Teléfono', dataIndex: 'telefono', width: 170 },
   { title: 'Email', dataIndex: 'email', width: 280 },
   { title: 'Observaciones', dataIndex: 'observaciones', width: 220 },
   { title: 'Estado', dataIndex: 'enabled', width: 100 },

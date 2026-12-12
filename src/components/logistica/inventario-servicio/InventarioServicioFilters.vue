@@ -90,13 +90,13 @@ onMounted(loadServicios)
         </a-col>
 
         <a-col :md="6">
-          <a-form-item label="Codigo Item">
+          <a-form-item label="Código Ítem">
             <a-input v-model:value="filters.codigoItem" allow-clear :disabled="!servicioSeleccionado" />
           </a-form-item>
         </a-col>
 
         <a-col :md="6">
-          <a-form-item label="Tipo Item">
+          <a-form-item label="Tipo de Ítem">
             <a-select v-model:value="filters.tipoItem" allow-clear placeholder="Todos" :disabled="!servicioSeleccionado">
               <a-select-option value="MATERIAL">MATERIAL</a-select-option>
               <a-select-option value="HERRAMIENTA">HERRAMIENTA</a-select-option>

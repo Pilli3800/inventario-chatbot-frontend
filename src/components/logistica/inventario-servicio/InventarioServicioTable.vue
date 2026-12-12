@@ -13,7 +13,7 @@ const emit = defineEmits(['change'])
 const columns = computed(() => [
   { title: 'Servicio', dataIndex: 'codigoServicio', width: 120 },
   {
-    title: 'Codigo Item',
+    title: 'Código Ítem',
     dataIndex: 'codigoItem',
     width: 130
   },

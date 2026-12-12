@@ -136,14 +136,14 @@ const handleCancel = () => emit('close')
         description="Toda cuadrilla debe contar obligatoriamente con un jefe responsable asignado." />
 
 
-      <!-- Codigo (solo lectura) -->
+      <!-- Código (solo lectura) -->
       <a-form-item label="Código">
         <a-input :value="form.codigoCuadrilla" disabled />
       </a-form-item>
 
       <!-- Jefe Cuadrilla (Autocomplete) -->
       <a-form-item label="Jefe de Cuadrilla" required>
-        <a-select v-model:value="form.codigoUsuario" show-search placeholder="Codigo de usuario" :filter-option="false"
+        <a-select v-model:value="form.codigoUsuario" show-search placeholder="Código de usuario" :filter-option="false"
           :loading="loadingJefes" @search="buscarJefes" allow-clear>
 
           <a-select-option v-for="u in jefesCuadrilla" :key="u.identUsuario" :value="u.identUsuario">

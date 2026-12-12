@@ -178,12 +178,12 @@ const submit = async () => {
 
       <a-form-item label="Modo de ingreso" required>
         <a-radio-group v-model:value="modoIngreso">
-          <a-radio value="numeroFactura">Numero completo</a-radio>
+          <a-radio value="numeroFactura">Número completo</a-radio>
           <a-radio value="serieCorrelativo">Serie + correlativo</a-radio>
         </a-radio-group>
       </a-form-item>
 
-      <a-form-item v-if="modoIngreso === 'numeroFactura'" label="Numero de Factura" required>
+        <a-form-item v-if="modoIngreso === 'numeroFactura'" label="Número de Factura" required>
         <a-input v-model:value="form.numeroFactura" />
       </a-form-item>
 
@@ -200,7 +200,7 @@ const submit = async () => {
         </a-col>
       </a-row>
 
-      <a-form-item label="Fecha Emision">
+      <a-form-item label="Fecha Emisión">
         <a-date-picker v-model:value="form.fechaEmision" style="width: 100%" placeholder="Selecciona fecha" />
       </a-form-item>
 

@@ -106,11 +106,11 @@ const submit = async () => {
     @cancel="emit('close')"
   >
     <a-form layout="vertical">
-      <a-form-item label="Codigo Item" required>
+      <a-form-item label="Código Ítem" required>
         <a-select
           v-model:value="form.codigoItem"
           show-search
-          placeholder="Escriba codigo de item"
+          placeholder="Escriba código de ítem"
           :filter-option="false"
           :loading="loadingItems"
           @search="buscarItems"

@@ -9,7 +9,7 @@ const emit = defineEmits(['change'])
 
 const columns = [
   { title: 'Sede', dataIndex: 'sedeCodigo' },
-  { title: 'Código Item', dataIndex: 'codigoItem' },
+  { title: 'Código Ítem', dataIndex: 'codigoItem' },
   { title: 'Nombre', dataIndex: 'nombreItem' },
   { title: 'Tipo', dataIndex: 'tipoItem' },
   { title: 'Stock', dataIndex: 'stock' },

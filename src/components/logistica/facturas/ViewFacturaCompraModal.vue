@@ -64,7 +64,7 @@ const formatDate = (value) =>
         <a-input :value="factura.rucProveedor || '-'" disabled />
       </a-form-item>
 
-      <a-form-item label="Numero de Factura">
+      <a-form-item label="Número de Factura">
         <a-input :value="factura.numeroFactura || '-'" disabled />
       </a-form-item>
 
@@ -76,7 +76,7 @@ const formatDate = (value) =>
         <a-input :value="factura.correlativo || '-'" disabled />
       </a-form-item>
 
-      <a-form-item label="Fecha Emision">
+      <a-form-item label="Fecha Emisión">
         <a-input :value="formatDate(factura.fechaEmision)" disabled />
       </a-form-item>
 

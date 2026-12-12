@@ -36,7 +36,7 @@ const handleChange = (pagination, filters, sorter) => {
     <template #bodyCell="slotProps">
       <slot name="bodyCell" v-bind="slotProps" />
 
-      <!-- Codigo -->
+      <!-- Código -->
       <template v-if="slotProps.column.dataIndex === 'codigoCuadrilla'">
         <strong>
           {{ slotProps.record.codigoCuadrilla }}

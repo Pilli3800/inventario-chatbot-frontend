@@ -127,7 +127,7 @@ const confirmSave = () => {
 
       <!-- Jefe (Autocomplete) -->
       <a-form-item label="Jefe de Cuadrilla" name="codigoUsuario">
-        <a-select v-model:value="form.codigoUsuario" show-search placeholder="Codigo de usuario" :filter-option="false"
+        <a-select v-model:value="form.codigoUsuario" show-search placeholder="Código de usuario" :filter-option="false"
           :loading="loadingJefes" @search="buscarJefes" allow-clear :maxLength="20">
 
           <a-select-option v-for="u in jefesCuadrilla" :key="u.identUsuario" :value="u.identUsuario">

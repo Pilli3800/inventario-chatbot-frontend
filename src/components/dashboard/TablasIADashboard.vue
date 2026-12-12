@@ -11,7 +11,7 @@ const columns = [
   { title: 'Usuario', dataIndex: 'usuario', width: 140 },
   { title: 'Consultas', dataIndex: 'totalConsultas', width: 120, align: 'right' },
   { title: 'Sesiones', dataIndex: 'totalSesiones', width: 120, align: 'right' },
-  { title: 'Promedio por sesion', dataIndex: 'promedio', width: 170, align: 'right' }
+  { title: 'Promedio por sesión', dataIndex: 'promedio', width: 170, align: 'right' }
 ]
 
 const getPromedio = (record) => {

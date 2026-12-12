@@ -187,14 +187,14 @@ const descargarComprobanteDevolucion = async (record) => {
     const { data } = await comprobanteDevolucionService.getBySolicitudId(record.id)
     const comprobante = data?.content ?? data
     if (!comprobante?.id) {
-      message.warning('No hay comprobante de devolucion disponible')
+      message.warning('No hay comprobante de devolución disponible')
       return
     }
 
     const response = await comprobanteDevolucionService.descargarPdf(comprobante.id)
     downloadBlobResponse(response, `comprobante_devolucion_${comprobante.numeroComprobante || comprobante.id}.pdf`)
   } catch (err) {
-    message.error(getErrorMessage(err, 'No se pudo descargar el comprobante de devolucion'))
+    message.error(getErrorMessage(err, 'No se pudo descargar el comprobante de devolución'))
   }
 }
 

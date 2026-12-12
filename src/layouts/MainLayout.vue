@@ -88,7 +88,7 @@ const closeModal = () => {
 
     <a-layout>
       <!-- Sidebar (debajo del header) -->
-      <a-layout-sider class="app-sider" :collapsed="collapsed" :trigger="null" collapsed-width="0" width="260">
+      <a-layout-sider class="app-sider" :collapsed="collapsed" :trigger="null" collapsed-width="0" width="290">
         <AppSidebar @navigate="collapsed = true" />
       </a-layout-sider>
 

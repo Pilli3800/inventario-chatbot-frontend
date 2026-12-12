@@ -80,11 +80,11 @@ onMounted(() => {
         </a-col>
 
         <a-col :md="8">
-          <a-form-item label="Numero de Factura">
+          <a-form-item label="Número de Factura">
             <a-input
               v-model:value="filters.numeroFactura"
               allow-clear
-              placeholder="Numero de factura"
+              placeholder="Número de factura"
             />
           </a-form-item>
         </a-col>

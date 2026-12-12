@@ -116,7 +116,7 @@ loadInventarioServicio()
 
 <template>
   <div>
-    <h2>Gestion de Inventario por Servicio</h2>
+    <h2>Gestión de Inventario por Servicio</h2>
 
     <a-collapse ghost :default-active-key="[]">
       <a-collapse-panel key="stats" header="📊 Resumen de inventario servicio">

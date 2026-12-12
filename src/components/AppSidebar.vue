@@ -58,7 +58,7 @@ const onMenuClick = ({ key }) => {
 </script>
 
 <template>
-  <a-menu theme="dark" mode="inline" :openKeys="openKeys" @openChange="onOpenChange" @click="onMenuClick">
+  <a-menu class="app-sidebar" theme="dark" mode="inline" :openKeys="openKeys" @openChange="onOpenChange" @click="onMenuClick">
     <template v-for="item in filteredMenu" :key="item.key">
 
       <template v-if="item.children">
@@ -66,12 +66,12 @@ const onMenuClick = ({ key }) => {
           <template #title>
             <a-space>
               <component v-if="item.icon" :is="item.icon" />
-              <span>{{ item.label }}</span>
+              <span :title="item.label" style="font-size: 15px">{{ item.label }}</span>
             </a-space>
           </template>
 
           <a-menu-item v-for="child in item.children" :key="child.key">
-            {{ child.label }}
+            <span :title="child.label" style="font-size: 15px">{{ child.label }}</span>
           </a-menu-item>
         </a-sub-menu>
       </template>
@@ -79,7 +79,7 @@ const onMenuClick = ({ key }) => {
       <template v-else>
         <a-menu-item :key="item.key">
           <component v-if="item.icon" :is="item.icon" />
-          <span>{{ item.label }}</span>
+          <span :title="item.label" style="font-size: 15px">{{ item.label }}</span>
         </a-menu-item>
       </template>
 
@@ -87,3 +87,20 @@ const onMenuClick = ({ key }) => {
   </a-menu>
 
 </template>
+
+<style scoped>
+:deep(.app-sidebar) {
+  font-size: 15px;
+}
+
+:deep(.app-sidebar .ant-menu-title-content) {
+  min-width: 0;
+}
+
+:deep(.app-sidebar span[title]) {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+</style>

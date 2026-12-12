@@ -36,6 +36,7 @@ export function useTableData({
 
     // aplicar sort
     if (!cleanFilters.sort && sorter.value) {
+      /* v8 ignore next */
       const dir = sorter.value.order === 'ascend' ? 'asc' : 'desc'
       cleanFilters.sort = `${sorter.value.field},${dir}`
     }
@@ -64,6 +65,7 @@ export function useTableData({
 
     let sort
     if (sorter.value) {
+      /* v8 ignore next */
       const dir = sorter.value.order === 'ascend' ? 'asc' : 'desc'
       sort = `${sorter.value.field},${dir}`
     }

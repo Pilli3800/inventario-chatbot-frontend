@@ -281,8 +281,8 @@ watch(
     <a-modal v-model:open="welcomeOpen" title="&#128075; Asistente de inventario" :footer="null" centered
       class="chat-welcome-modal">
       <a-space direction="vertical" size="small" style="width: 100%">
-        <a-alert type="info" show-icon message="Busca items por nombre, código, tipo o inicial." />
-        <a-alert type="info" show-icon message="Consulta stock e items críticos por sede o servicio." />
+        <a-alert type="info" show-icon message="Busca ítems por nombre, código, tipo o inicial." />
+        <a-alert type="info" show-icon message="Consulta stock e ítems críticos por sede o servicio." />
         <a-alert type="info" show-icon message="Revisa movimientos, historial y consumo." />
         <a-alert type="warning" show-icon message="Solo consulta: no crea, modifica, aprueba ni elimina." />
       </a-space>

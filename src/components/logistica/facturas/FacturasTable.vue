@@ -13,7 +13,7 @@ const emit = defineEmits(['change'])
 
 const columns = computed(() => [
   {
-    title: 'Fecha Emision',
+    title: 'Fecha Emisión',
     dataIndex: 'fechaEmision',
     width: 140,
     sorter: true,
@@ -23,7 +23,7 @@ const columns = computed(() => [
         : null
   },
   {
-    title: 'Numero de Factura',
+    title: 'Número de Factura',
     dataIndex: 'numeroFactura',
     width: 210
   },
@@ -33,7 +33,7 @@ const columns = computed(() => [
     width: 220
   },
   {
-    title: 'Codigo Proveedor',
+    title: 'Código Proveedor',
     dataIndex: 'codigoProveedor',
     width: 140
   },

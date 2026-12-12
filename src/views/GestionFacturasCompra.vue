@@ -99,7 +99,7 @@ loadFacturas()
 
 <template>
   <div>
-    <h2>Gestion de Facturas de Compra</h2>
+    <h2>Gestión de Facturas de Compra</h2>
 
     <a-collapse ghost :default-active-key="[]">
       <a-collapse-panel key="stats" header="📊 Resumen de facturas">

@@ -68,7 +68,7 @@ const submit = async () => {
         <a-input v-model:value="form.email" />
       </a-form-item>
 
-      <a-form-item label="Telefono">
+      <a-form-item label="Teléfono">
         <a-input v-model:value="form.telefono" :maxlength="9" />
       </a-form-item>
 

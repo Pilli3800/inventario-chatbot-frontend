@@ -48,7 +48,7 @@ export const movimientosService = {
     })
   },
 
-  /* Items con mayor cantidad de movimientos */
+  /* Ítems con mayor cantidad de movimientos */
   async getItemsMasMovidos(params) {
     const authStore = useAuthStore()
     return axios.get(`${API_HISTORICO_URL}/items-mas-movidos`, {
@@ -59,7 +59,7 @@ export const movimientosService = {
     })
   },
 
-  /* Items con mayor stock movido */
+  /* Ítems con mayor stock movido */
   async getStockMovido(params) {
     const authStore = useAuthStore()
     return axios.get(`${API_HISTORICO_URL}/stock-movido`, {

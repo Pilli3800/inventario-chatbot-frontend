@@ -242,7 +242,7 @@ loadItems()
 
 <template>
   <div>
-    <h2>Gestión de Items</h2>
+    <h2>Gestión de Ítems</h2>
 
     <a-space wrap style="margin: 24px 0;">
       <a-button type="primary" @click="createOpen = true">

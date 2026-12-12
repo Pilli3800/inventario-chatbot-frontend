@@ -58,7 +58,7 @@ const onReset = () => {
     <a-form layout="vertical">
       <a-row :gutter="16">
 
-        <!-- Codigo -->
+        <!-- Código -->
         <a-col :md="8">
           <a-form-item label="Código">
             <a-input v-model:value="filters.codigoCuadrilla" allow-clear placeholder="Código de Cuadrilla" />

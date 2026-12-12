@@ -60,7 +60,7 @@ const loadComprobanteDevolucionPorSolicitud = async (solicitudId) => {
     comprobanteDevolucion.value = data?.content ?? data
   } catch (err) {
     comprobanteDevolucion.value = null
-    comprobanteDevolucionError.value = getErrorMessage(err, 'No se pudo cargar el comprobante de devolucion')
+  comprobanteDevolucionError.value = getErrorMessage(err, 'No se pudo cargar el comprobante de devolución')
   } finally {
     loadingComprobanteDevolucion.value = false
   }
@@ -180,7 +180,7 @@ const descargarValeSalidaPdf = async () => {
 const descargarComprobanteDevolucionPdf = async () => {
   const comprobanteId = comprobanteDevolucion.value?.id
   if (!comprobanteId) {
-    message.warning('No hay comprobante de devolucion disponible para descargar')
+  message.warning('No hay comprobante de devolución disponible para descargar')
     return
   }
 
@@ -189,14 +189,14 @@ const descargarComprobanteDevolucionPdf = async () => {
     const response = await comprobanteDevolucionService.descargarPdf(comprobanteId)
     downloadBlobResponse(response, `comprobante_devolucion_${comprobanteDevolucion.value?.numeroComprobante || comprobanteId}.pdf`)
   } catch (err) {
-    message.error(getErrorMessage(err, 'No se pudo descargar el comprobante de devolucion'))
+  message.error(getErrorMessage(err, 'No se pudo descargar el comprobante de devolución'))
   } finally {
     loadingComprobantePdf.value = false
   }
 }
 
 const detalleColumns = [
-  { title: 'Codigo Item', dataIndex: 'codigoItem' },
+  { title: 'Código Ítem', dataIndex: 'codigoItem' },
   { title: 'Nombre', dataIndex: 'nombreItem' },
   { title: 'Cantidad', dataIndex: 'cantidad' }
 ]
@@ -312,7 +312,7 @@ const handleClose = () => emit('close')
     :cancelButtonProps="{ style: { display: 'none' } }" @ok="handleClose" @cancel="handleClose">
     <a-form layout="vertical" :loading="loading" v-if="solicitud">
       <div style="margin-bottom: 8px; color: #595959;">
-        Numero de solicitud: <strong>{{ solicitud.id }}</strong>
+        Número de solicitud: <strong>{{ solicitud.id }}</strong>
       </div>
       <a-collapse v-model:activeKey="activeKeys" expand-icon-position="end" ghost>
         <a-collapse-panel key="timeline">
@@ -344,7 +344,7 @@ const handleClose = () => emit('close')
 
         <a-collapse-panel key="detalles">
           <template #header>
-            <span style="font-weight: 600;">2. Detalles (Items)</span>
+              <span style="font-weight: 600;">2. Detalles (Ítems)</span>
           </template>
           <a-table :columns="detalleColumns" :data-source="solicitud.detalles || []" row-key="id"
             :pagination="false" size="small">
@@ -368,7 +368,7 @@ const handleClose = () => emit('close')
           <template #header>
             <span style="font-weight: 600;">3. Información general</span>
           </template>
-          <a-form-item label="Numero de solicitud">
+          <a-form-item label="Número de solicitud">
             <a-input :value="solicitud.id || '—'" disabled />
           </a-form-item>
 
@@ -405,15 +405,15 @@ const handleClose = () => emit('close')
           </a-form-item>
 
           <template v-if="solicitud.fechaDevolucion || solicitud.codigoUsuarioDevolucion || solicitud.observacionesDevolucion">
-            <a-form-item label="Fecha Devolucion">
+          <a-form-item label="Fecha Devolución">
               <a-input :value="solicitud.fechaDevolucion ? formatDateTime(solicitud.fechaDevolucion) : '-'" disabled />
             </a-form-item>
 
-            <a-form-item label="Usuario Devolucion">
+          <a-form-item label="Usuario Devolución">
               <a-input :value="getDevolucionLabel(solicitud) || '-'" disabled />
             </a-form-item>
 
-            <a-form-item label="Observaciones Devolucion">
+          <a-form-item label="Observaciones Devolución">
               <a-textarea :value="solicitud.observacionesDevolucion || '-'" disabled auto-size />
             </a-form-item>
           </template>
@@ -439,11 +439,11 @@ const handleClose = () => emit('close')
 
           <a-spin :spinning="loadingValeSalida">
             <template v-if="valeSalida">
-              <a-form-item label="Numero de vale">
+              <a-form-item label="Número de vale">
                 <a-input :value="valeSalida.numeroVale || '-'" disabled />
               </a-form-item>
 
-              <a-form-item label="Fecha de generacion">
+              <a-form-item label="Fecha de generación">
                 <a-input :value="valeSalida.fechaGeneracion ? formatDateTime(valeSalida.fechaGeneracion) : '-'" disabled />
               </a-form-item>
 
@@ -459,16 +459,16 @@ const handleClose = () => emit('close')
         </a-collapse-panel>
         <a-collapse-panel v-if="isSolicitudDevuelta" key="comprobante-devolucion">
           <template #header>
-            <span style="font-weight: 600;">5. Comprobante de devolucion</span>
+            <span style="font-weight: 600;">5. Comprobante de devolución</span>
           </template>
 
           <a-spin :spinning="loadingComprobanteDevolucion">
             <template v-if="comprobanteDevolucion">
-              <a-form-item label="Numero de comprobante">
+              <a-form-item label="Número de comprobante">
                 <a-input :value="comprobanteDevolucion.numeroComprobante || '-'" disabled />
               </a-form-item>
 
-              <a-form-item label="Fecha de generacion">
+              <a-form-item label="Fecha de generación">
                 <a-input :value="comprobanteDevolucion.fechaGeneracion ? formatDateTime(comprobanteDevolucion.fechaGeneracion) : '-'" disabled />
               </a-form-item>
 
@@ -480,7 +480,7 @@ const handleClose = () => emit('close')
             </template>
 
             <a-alert v-else type="warning" show-icon
-              :message="comprobanteDevolucionError || 'No hay comprobante de devolucion disponible.'" />
+              :message="comprobanteDevolucionError || 'No hay comprobante de devolución disponible.'" />
           </a-spin>
         </a-collapse-panel>
       </a-collapse>

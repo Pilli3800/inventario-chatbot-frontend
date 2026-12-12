@@ -129,7 +129,7 @@ const opcionTorta = computed(() => ({
     </a-col>
 
     <a-col :xs="24" :lg="9">
-      <a-card class="grafico-card" title="Distribucion por tipo">
+      <a-card class="grafico-card" title="Distribución por tipo">
         <v-chart
           class="grafico"
           :option="opcionTorta"

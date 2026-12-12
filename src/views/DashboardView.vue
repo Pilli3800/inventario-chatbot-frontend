@@ -125,7 +125,7 @@ const tarjetas = computed(() => [
   {
     titulo: 'Solicitudes',
     valor: resumenSolicitudes.value.total,
-    detalle: 'Total de solicitudes en el periodo filtrado.',
+    detalle: 'Total de solicitudes en el período filtrado.',
     color: '#0f172a',
     icono: BarChartOutlined
   },
@@ -139,21 +139,21 @@ const tarjetas = computed(() => [
   {
     titulo: 'Entregadas',
     valor: resumenSolicitudes.value.entregadas,
-    detalle: 'Solicitudes entregadas pendientes de devolucion o cierre.',
+    detalle: 'Solicitudes entregadas pendientes de devolución o cierre.',
     color: '#f59e0b',
     icono: InboxOutlined
   },
   {
     titulo: 'Devueltas',
     valor: resumenSolicitudes.value.devueltas,
-    detalle: 'Solicitudes con devolucion registrada y comprobante generado.',
+    detalle: 'Solicitudes con devolución registrada y comprobante generado.',
     color: '#7c3aed',
     icono: UndoOutlined
   },
   {
     titulo: 'Cerradas sin dev.',
     valor: resumenSolicitudes.value.cerradasSinDevolucion,
-    detalle: 'Solicitudes cerradas sin devolucion de materiales.',
+    detalle: 'Solicitudes cerradas sin devolución de materiales.',
     color: '#64748b',
     icono: CheckCircleOutlined
   },
@@ -544,7 +544,7 @@ cargarDatos()
         </div>
       </a-tab-pane>
 
-      <a-tab-pane key="consumo" tab="Consumo">
+      <a-tab-pane key="consumo" tab="Consumo" disabled>
         <div class="tab-content">
           <ConsumoMlPanel />
         </div>

@@ -62,19 +62,19 @@ export const menuItems = [
     children: [
       {
         key: 'gestion-proveedores',
-        label: 'Gestion de Proveedores',
+        label: 'Gestión de Proveedores',
         route: '/logistica/proveedores',
         roles: ['ROLE_LOGISTICA', 'ROLE_ADMINISTRACION', 'ROLE_GERENCIA']
       },
       {
         key: 'gestion-facturas-compra',
-        label: 'Gestion de Facturas',
+        label: 'Gestión de Facturas',
         route: '/logistica/facturas-compra',
         roles: ['ROLE_LOGISTICA', 'ROLE_ADMINISTRACION', 'ROLE_GERENCIA']
       },
       {
         key: 'gestion-items',
-        label: 'Gestión de Items',
+        label: 'Gestión de Ítems',
         route: '/logistica/items',
         roles: ['ROLE_LOGISTICA', 'ROLE_ADMINISTRACION']
       },
@@ -86,13 +86,13 @@ export const menuItems = [
       },
         {
           key: 'gestion-inventario-servicio',
-          label: 'Gestion de Inventario Servicio',
+          label: 'Gestión de Inventario Servicio',
           route: '/logistica/inventarios-servicio',
           roles: ['ROLE_LOGISTICA', 'ROLE_ADMINISTRACION']
         },
         {
           key: 'gestion-conteo-fisico',
-          label: 'Conteo Fisico',
+          label: 'Conteo Físico',
           route: '/logistica/conteo-fisico',
           roles: ['ROLE_LOGISTICA', 'ROLE_ADMINISTRACION']
         },

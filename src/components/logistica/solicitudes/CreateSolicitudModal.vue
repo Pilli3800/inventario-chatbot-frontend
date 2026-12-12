@@ -208,7 +208,7 @@ const submit = async () => {
 </script>
 
 <template>
-  <a-modal title="Nueva Solicitud de Items" :open="open" @cancel="$emit('close')" @ok="submit"
+  <a-modal title="Nueva Solicitud de Ítems" :open="open" @cancel="$emit('close')" @ok="submit"
     :ok-button-props="{ disabled: !canSubmit }" destroyOnClose>
     <a-form layout="vertical">
       <a-form-item label="Servicio Origen" required>

@@ -37,7 +37,7 @@ const submit = async () => {
     await solicitudItemsService.cerrarSinDevolucion(props.idSolicitud, {
       observaciones: observaciones.value || null
     })
-    message.success('Solicitud cerrada sin devolucion')
+    message.success('Solicitud cerrada sin devolución')
     emit('success')
     emit('close')
   } catch (err) {
@@ -49,7 +49,7 @@ const submit = async () => {
 
 const confirmSubmit = () => {
   Modal.confirm({
-    title: 'Cerrar sin devolucion',
+    title: 'Cerrar sin devolución',
     icon: h(ExclamationCircleOutlined),
     content: 'La solicitud pasara a estado CERRADA_SIN_DEVOLUCION.',
     okText: 'Cerrar',
@@ -61,10 +61,10 @@ const confirmSubmit = () => {
 </script>
 
 <template>
-  <a-modal title="Cerrar sin devolucion" :open="open" @cancel="$emit('close')" @ok="confirmSubmit"
+  <a-modal title="Cerrar sin devolución" :open="open" @cancel="$emit('close')" @ok="confirmSubmit"
     :confirm-loading="loading" destroyOnClose>
     <a-form layout="vertical">
-      <a-alert type="warning" show-icon message="La solicitud se cerrara sin registrar devolucion."
+  <a-alert type="warning" show-icon message="La solicitud se cerrará sin registrar devolución."
         style="margin-bottom: 12px;" />
       <a-form-item label="Observaciones">
         <a-textarea v-model:value="observaciones" />

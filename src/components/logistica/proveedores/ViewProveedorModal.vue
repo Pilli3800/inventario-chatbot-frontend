@@ -74,7 +74,7 @@ const handleClose = () => emit('close')
         <a-input :value="proveedor.email" disabled />
       </a-form-item>
 
-      <a-form-item label="Telefono">
+      <a-form-item label="Teléfono">
         <a-input :value="proveedor.telefono" disabled />
       </a-form-item>
 

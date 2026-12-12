@@ -20,12 +20,12 @@ const pdfUrl = ref('')
 const pdfError = ref('')
 
 const detalleColumns = [
-  { title: 'Codigo Item', dataIndex: 'codigoItem', width: 130 },
+  { title: 'Código Ítem', dataIndex: 'codigoItem', width: 130 },
   { title: 'Nombre', dataIndex: 'nombreItem', width: 220 },
   { title: 'Stock Sistema', dataIndex: 'stockSistema', width: 120, align: 'right' },
-  { title: 'Cantidad Fisica', dataIndex: 'cantidadFisica', width: 130, align: 'right' },
+  { title: 'Cantidad Física', dataIndex: 'cantidadFisica', width: 130, align: 'right' },
   { title: 'Diferencia', dataIndex: 'diferencia', width: 110, align: 'right' },
-  { title: 'Observacion', dataIndex: 'observacion', width: 240 }
+  { title: 'Observación', dataIndex: 'observacion', width: 240 }
 ]
 
 const loadConteo = async () => {
@@ -133,7 +133,7 @@ onBeforeUnmount(revokePdfUrl)
 </script>
 
 <template>
-  <a-modal :open="open" title="Reporte de Conteo Fisico" ok-text="Cerrar"
+  <a-modal :open="open" title="Reporte de Conteo Físico" ok-text="Cerrar"
     :cancelButtonProps="{ style: { display: 'none' } }" width="1100px"
     @ok="$emit('close')" @cancel="$emit('close')">
     <template #footer>
@@ -162,14 +162,14 @@ onBeforeUnmount(revokePdfUrl)
             <a-descriptions bordered size="small" :column="2" style="margin-bottom: 16px;">
               <a-descriptions-item label="ID">{{ conteo.id }}</a-descriptions-item>
               <a-descriptions-item label="Tipo">{{ conteo.tipoInventario }}</a-descriptions-item>
-              <a-descriptions-item label="Ubicacion">
+              <a-descriptions-item label="Ubicación">
                 {{ conteo.codigoUbicacion }} - {{ conteo.nombreUbicacion || '-' }}
               </a-descriptions-item>
               <a-descriptions-item label="Fecha">{{ formatDateTime(conteo.fechaConteo) }}</a-descriptions-item>
               <a-descriptions-item label="Usuario">
                 {{ conteo.codigoUsuario || '-' }} - {{ conteo.nombreUsuario || '-' }}
               </a-descriptions-item>
-              <a-descriptions-item label="Items">
+              <a-descriptions-item label="Ítems">
                 {{ conteo.totalItems || 0 }} / discrepancias: {{ conteo.itemsConDiscrepancia || 0 }}
               </a-descriptions-item>
               <a-descriptions-item label="Observaciones" :span="2">

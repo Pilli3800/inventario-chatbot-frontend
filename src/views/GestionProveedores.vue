@@ -180,7 +180,7 @@ loadProveedores()
 
 <template>
   <div>
-    <h2>Gestion de Proveedores</h2>
+    <h2>Gestión de Proveedores</h2>
 
     <a-collapse ghost :default-active-key="[]">
       <a-collapse-panel key="stats" header="📊 Resumen de proveedores">
@@ -205,13 +205,13 @@ loadProveedores()
 
           <a-col :xs="24" :sm="12" :md="8" :lg="4">
             <a-card size="small">
-              <a-statistic title="📞 Con telefono" :value="totalConTelefono" />
+              <a-statistic title="📞 Con teléfono" :value="totalConTelefono" />
             </a-card>
           </a-col>
 
           <a-col :xs="24" :sm="12" :md="8" :lg="4">
             <a-card size="small">
-              <a-statistic title="🚫 Sin telefono" :value="totalSinTelefono" />
+              <a-statistic title="🚫 Sin teléfono" :value="totalSinTelefono" />
             </a-card>
           </a-col>
         </a-row>

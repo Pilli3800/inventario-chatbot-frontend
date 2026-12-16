@@ -6,20 +6,24 @@ import { apiUrl } from '@/config/api.config'
 const API_URL = apiUrl('/api/ia/chat')
 
 export const chatbotService = {
-  async sendMessage(message, contextoPantalla) {
+  async sendMessage(message, contextoPantalla, signal) {
     const authStore = useAuthStore()
     const sessionId = localStorage.getItem('sessionId')
+
+    const config = {
+      headers: {
+        Authorization: authStore.token,
+        'Content-Type': 'application/json'
+      }
+    }
+
+    if (signal) config.signal = signal
 
     const response = await axios.post(API_URL, {
       sessionId: sessionId || null,
       message,
       contextoPantalla
-    }, {
-      headers: {
-        Authorization: authStore.token,
-        'Content-Type': 'application/json'
-      }
-    })
+    }, config)
 
     if (response.data?.content?.sessionId) {
       localStorage.setItem('sessionId', response.data.content.sessionId)

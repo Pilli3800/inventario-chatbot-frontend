@@ -13,7 +13,8 @@ import {
   RobotOutlined,
   UserOutlined,
   EllipsisOutlined,
-  ExclamationCircleOutlined
+  ExclamationCircleOutlined,
+  StopOutlined
 } from '@ant-design/icons-vue'
 import { THINKING_TEXTS } from '@/constants/chat/thinkingTexts'
 
@@ -51,6 +52,8 @@ const cooldownInterval = ref(null)
 const cooldownSecondsLeft = ref(0)
 const chatContainer = ref(null)
 const welcomeOpen = ref(props.showWelcome)
+const requestController = ref(null)
+const activeThinkingMessage = ref(null)
 
 const syncSession = () => {
   chatStore.syncSession()
@@ -136,6 +139,8 @@ const sendMessage = async () => {
   inputKey.value++
   chatStore.setLoading(true)
   chatStore.setTyping(true)
+  const controller = new AbortController()
+  requestController.value = controller
 
   await scrollToBottom()
 
@@ -143,11 +148,12 @@ const sendMessage = async () => {
     'assistant',
     THINKING_TEXTS[Math.floor(Math.random() * THINKING_TEXTS.length)]
   )
+  activeThinkingMessage.value = thinkingMessage
   await scrollToBottom()
 
   try {
     const contextoPantalla = buildScreenContext(route)
-    const { data } = await chatbotService.sendMessage(userMessage, contextoPantalla)
+    const { data } = await chatbotService.sendMessage(userMessage, contextoPantalla, controller.signal)
     const content = data?.content
 
     syncSession()
@@ -156,17 +162,38 @@ const sendMessage = async () => {
       ? content
       : (content?.message || 'No se recibi\u00F3 una respuesta del asistente.')
   } catch (e) {
+    if (controller.signal.aborted) return
+
     console.error('Chat IA error:', e)
 
     thinkingMessage.content =
       '\u274C Ocurri\u00F3 un error al procesar tu mensaje.'
   } finally {
-    chatStore.setLoading(false)
-    chatStore.setTyping(false)
-    await scrollToBottom()
+    // El botón detener ya liberó la interfaz; no dejar que esta promesa
+    // cancelada cambie el estado de una solicitud posterior.
+    if (requestController.value === controller) {
+      requestController.value = null
+      activeThinkingMessage.value = null
+      chatStore.setLoading(false)
+      chatStore.setTyping(false)
+      await scrollToBottom()
 
-    startCooldown()
+      startCooldown()
+    }
   }
+}
+
+const stopMessage = () => {
+  if (!requestController.value) return
+
+  requestController.value.abort()
+  requestController.value = null
+  if (activeThinkingMessage.value) {
+    activeThinkingMessage.value.content = '⏹️ Respuesta detenida.'
+    activeThinkingMessage.value = null
+  }
+  chatStore.setLoading(false)
+  chatStore.setTyping(false)
 }
 
 const scrollToBottom = async () => {
@@ -269,9 +296,11 @@ watch(
           ? `Espera ${cooldownSecondsLeft}s para enviar otro mensaje...`
           : 'Ej: lista items críticos de la sede S2')" @pressEnter="sendMessage" :disabled="loading || cooldownActive"
         allow-clear />
-      <a-tooltip :title="cooldownActive ? `Espera ${cooldownSecondsLeft}s para volver a enviar` : 'Enviar mensaje'">
-        <a-button type="primary" :loading="loading" :disabled="!inputMessage.trim() || cooldownActive"
-          @click="sendMessage">
+      <a-tooltip :title="loading ? 'Detener respuesta' : (cooldownActive ? `Espera ${cooldownSecondsLeft}s para volver a enviar` : 'Enviar mensaje')">
+        <a-button v-if="loading" danger @click="stopMessage">
+          <StopOutlined />
+        </a-button>
+        <a-button v-else type="primary" :disabled="!inputMessage.trim() || cooldownActive" @click="sendMessage">
           <SendOutlined />
         </a-button>
       </a-tooltip>
